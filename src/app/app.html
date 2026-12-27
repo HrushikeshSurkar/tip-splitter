@@ -1,0 +1,52 @@
+<main class="tip-splitter">
+  <form class="tip-form" (ngSubmit)="calculateTip()" [formGroup]="tipForm">
+    <div class="tip-form__field">
+      <label class="tip-form__label" for="billAmount">Bill Amount</label>
+      <input
+        class="tip-form__input"
+        id="billAmount"
+        type="number"
+        min="0"
+        step="any"
+        placeholder="Enter Bill Amount"
+        formControlName="billAmount"
+      />
+    </div>
+
+    <div class="tip-form__field">
+      <label class="tip-form__label" for="numberOfPeople">Number of People</label>
+      <input
+        class="tip-form__input"
+        id="numberOfPeople"
+        type="number"
+        min="1"
+        placeholder="Enter Number of People"
+        formControlName="numberOfPeople"
+      />
+    </div>
+
+    <div class="tip-form__field">
+      <label class="tip-form__label" for="tipPercentage">Tip Percentage</label>
+      <input
+        class="tip-form__input"
+        id="tipPercentage"
+        type="number"
+        min="0"
+        max="100"
+        placeholder="Enter Tip Percentage"
+        formControlName="tipPercentage"
+      />
+    </div>
+
+    <button class="tip-form__submit" type="submit">Calculate</button>
+  </form>
+
+  @if (cutAmount() !== 0) {
+    <section class="tip-result" aria-live="polite">
+      <p class="tip-result__text">
+        Each person has to pay:
+        <strong class="tip-result__amount">{{ cutAmount() | number: '1.2-2' }}</strong>
+      </p>
+    </section>
+  }
+</main>
